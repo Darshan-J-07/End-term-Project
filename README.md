@@ -62,32 +62,7 @@ Mental well-being and productivity are often treated as separate entities. Stude
 
 ---
 
-## 🚀 Setup Instructions
 
-### 1. Clone & Install
-```bash
-git clone <your-repo-link>
-cd React-End-Term
-npm install
-```
-
-### 2. Environment Variables
-Create a `.env` file in the root with your Firebase credentials:
-```env
-VITE_FIREBASE_API_KEY=your_key
-VITE_FIREBASE_AUTH_DOMAIN=your_domain
-VITE_FIREBASE_PROJECT_ID=your_id
-VITE_FIREBASE_STORAGE_BUCKET=your_bucket
-VITE_FIREBASE_MESSAGING_SENDER_ID=your_sender_id
-VITE_FIREBASE_APP_ID=your_app_id
-```
-
-### 3. Run Locally
-```bash
-npm run dev
-```
-
----
 
 ## 📁 Project Structure
 
