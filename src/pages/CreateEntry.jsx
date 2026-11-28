@@ -1,8 +1,8 @@
 import { useState, useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { ArrowLeft, CheckCircle2, AlertCircle } from 'lucide-react';
-import { useAuth } from '../context/AuthContext';
-import { useToast } from '../context/ToastContext';
+import { useAuth } from '../context/useAuth';
+import { useToast } from '../context/useToast';
 import { createEntry, getEntry, updateEntry } from '../services/journalService';
 import Navbar from '../components/layout/Navbar';
 
@@ -47,7 +47,7 @@ const CreateEntry = () => {
         } else {
           setError('Entry not found');
         }
-      } catch (err) {
+      } catch {
         setError('Failed to load entry');
       } finally {
         setFetching(false);

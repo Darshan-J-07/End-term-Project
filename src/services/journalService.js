@@ -4,11 +4,9 @@ import {
   updateDoc,
   deleteDoc,
   doc,
-  getDocs,
   getDoc,
   query,
   where,
-  orderBy,
   serverTimestamp,
   onSnapshot
 } from 'firebase/firestore';
@@ -30,7 +28,7 @@ export const deleteEntry = (entryId) =>
 export const getEntry = (entryId) =>
   getDoc(doc(db, 'journals', entryId));
 
-export const subscribeToEntries = (userId, callback) => {
+export const subscribeToEntries = (userId, callback, onError = () => callback([])) => {
   const q = query(
     collection(db, 'journals'),
     where('userId', '==', userId)
@@ -43,8 +41,5 @@ export const subscribeToEntries = (userId, callback) => {
       return timeB - timeA;
     });
     callback(data);
-  }, (error) => {
-    console.error("Error fetching journals:", error);
-    callback([]);
-  });
+  }, onError);
 };

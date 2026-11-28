@@ -8,6 +8,18 @@ const MOOD_COLORS = {
   Productive: '#f59e0b',
 };
 
+const CustomTooltip = ({ active, payload }) => {
+  if (active && payload && payload.length) {
+    return (
+      <div style={{ background: 'var(--bg-secondary)', border: '1px solid var(--border)', borderRadius: 8, padding: '8px 14px', fontSize: '0.85rem' }}>
+        <p style={{ color: payload[0].payload.fill || '#fff' }}>{payload[0].name}</p>
+        <p style={{ fontWeight: 700, color: 'var(--text-primary)' }}>{payload[0].value} entries</p>
+      </div>
+    );
+  }
+  return null;
+};
+
 const MoodChart = ({ entries }) => {
   const data = useMemo(() => {
     const counts = {};
@@ -16,18 +28,6 @@ const MoodChart = ({ entries }) => {
     });
     return Object.entries(counts).map(([name, value]) => ({ name, value }));
   }, [entries]);
-
-  const CustomTooltip = ({ active, payload }) => {
-    if (active && payload && payload.length) {
-      return (
-        <div style={{ background: 'var(--bg-secondary)', border: '1px solid var(--border)', borderRadius: 8, padding: '8px 14px', fontSize: '0.85rem' }}>
-          <p style={{ color: payload[0].payload.fill || '#fff' }}>{payload[0].name}</p>
-          <p style={{ fontWeight: 700, color: 'var(--text-primary)' }}>{payload[0].value} entries</p>
-        </div>
-      );
-    }
-    return null;
-  };
 
   if (entries.length === 0) {
     return (

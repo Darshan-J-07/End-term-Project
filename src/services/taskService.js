@@ -25,7 +25,7 @@ export const updateTask = (taskId, data) =>
 export const deleteTask = (taskId) =>
   deleteDoc(doc(db, 'tasks', taskId));
 
-export const subscribeToTasks = (userId, callback) => {
+export const subscribeToTasks = (userId, callback, onError = () => callback([])) => {
   const q = query(
     collection(db, 'tasks'),
     where('userId', '==', userId)
@@ -39,8 +39,5 @@ export const subscribeToTasks = (userId, callback) => {
       return timeB - timeA;
     });
     callback(data);
-  }, (error) => {
-    console.error("Error fetching tasks:", error);
-    callback([]);
-  });
+  }, onError);
 };

@@ -1,9 +1,9 @@
 import { useState, useCallback, useMemo } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { Plus, BookOpen, CheckSquare, Search, Calendar as CalendarIcon, TrendingUp, AlertTriangle } from 'lucide-react';
-import { useAuth } from '../context/AuthContext';
+import { useAuth } from '../context/useAuth';
 import { useJournalEntries } from '../hooks/useJournalEntries';
-import { useToast } from '../context/ToastContext';
+import { useToast } from '../context/useToast';
 import { deleteEntry } from '../services/journalService';
 import JournalCard from '../components/journal/JournalCard';
 import AnalyticsPanel from '../components/journal/AnalyticsPanel';

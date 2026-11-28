@@ -1,7 +1,7 @@
 # 📔 DailyJournal — Smart Reflection & Task Manager
 
 > **"Capture your days. Understand yourself."**  
-> A production-grade, full-stack journal and task management system built with React 18 + Firebase.
+> A coursework journal and task management application built with React and Firebase.
 
 ---
 
@@ -91,3 +91,11 @@ src/
 
 ## 👨‍💻 Author
 Built for the **Building Web Applications with React** — End Term Project, Batch 2029.
+
+## Coursework provenance
+
+Original end-term submission by Darshan. Review Firebase Security Rules and test access against a disposable project before using the application with personal entries. A static client build cannot verify the deployed rules.
+
+## Follow-up verification
+
+ESLint and the Vite build passed after the lint and dependency fixes. The browser uses the Firebase web SDK. The project pins the patched same-major gRPC dependency for Firestore’s Node-side package until the Firebase SDK updates its own constraint. Production authentication and Firestore rules were outside local verification.

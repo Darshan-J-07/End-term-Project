@@ -1,13 +1,13 @@
 import { useState, useCallback } from 'react';
 import { Plus, Trash2, Circle, CheckCircle2 } from 'lucide-react';
-import { useAuth } from '../../context/AuthContext';
+import { useAuth } from '../../context/useAuth';
 import { useTasks } from '../../hooks/useTasks';
-import { useToast } from '../../context/ToastContext';
+import { useToast } from '../../context/useToast';
 import { createTask, updateTask, deleteTask } from '../../services/taskService';
 
 const TaskSection = () => {
-  const { user } = useAuth();
-  const { data: tasks, loading } = useTasks(user?.uid);
+  const userId = useAuth().user?.uid;
+  const { data: tasks, loading } = useTasks(userId);
   const { addToast } = useToast();
   const [newTaskText, setNewTaskText] = useState('');
   const [adding, setAdding] = useState(false);
@@ -18,10 +18,10 @@ const TaskSection = () => {
    */
   const handleAddTask = useCallback(async (e) => {
     e.preventDefault();
-    if (!newTaskText.trim()) return;
+    if (!userId || !newTaskText.trim()) return;
     setAdding(true);
     try {
-      await createTask(user.uid, newTaskText);
+      await createTask(userId, newTaskText);
       setNewTaskText('');
       addToast('Task added successfully!');
     } catch (err) {
@@ -30,7 +30,7 @@ const TaskSection = () => {
     } finally {
       setAdding(false);
     }
-  }, [user?.uid, newTaskText, addToast]);
+  }, [userId, newTaskText, addToast]);
 
   /**
    * toggleTask and removeTask are memoized to ensure they maintain the same reference,

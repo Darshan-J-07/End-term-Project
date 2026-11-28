@@ -4,7 +4,7 @@ import {
   BookOpen, Mail, Lock, User, Eye, EyeOff, ArrowRight, Globe
 } from 'lucide-react';
 import { loginWithEmail, registerWithEmail, loginWithGoogle } from '../services/authService';
-import { useToast } from '../context/ToastContext';
+import { useToast } from '../context/useToast';
 
 const AuthPage = () => {
   const navigate = useNavigate();
@@ -62,7 +62,7 @@ const AuthPage = () => {
       await loginWithGoogle();
       addToast('Signed in with Google.');
       navigate('/dashboard');
-    } catch (err) {
+    } catch {
       setError('Google sign-in failed. Please try again.');
       addToast('Google sign-in failed.', 'error');
     } finally {
