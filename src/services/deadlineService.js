@@ -26,7 +26,7 @@ export const updateDeadline = (deadlineId, data) =>
 export const deleteDeadline = (deadlineId) =>
   deleteDoc(doc(db, 'deadlines', deadlineId));
 
-export const subscribeToDeadlines = (userId, callback) => {
+export const subscribeToDeadlines = (userId, callback, onError = () => callback([])) => {
   const q = query(
     collection(db, 'deadlines'),
     where('userId', '==', userId)
@@ -40,8 +40,5 @@ export const subscribeToDeadlines = (userId, callback) => {
       return dateA - dateB;
     });
     callback(data);
-  }, (error) => {
-    console.error("Error fetching deadlines:", error);
-    callback([]);
-  });
+  }, onError);
 };

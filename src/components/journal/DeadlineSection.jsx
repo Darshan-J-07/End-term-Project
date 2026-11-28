@@ -1,14 +1,14 @@
 import { useState, useCallback } from 'react';
 import { Plus, CheckCircle2, Circle, Trash2, Calendar as CalendarIcon } from 'lucide-react';
 import { format, parseISO, isBefore, startOfDay } from 'date-fns';
-import { useAuth } from '../../context/AuthContext';
+import { useAuth } from '../../context/useAuth';
 import { useDeadlines } from '../../hooks/useDeadlines';
-import { useToast } from '../../context/ToastContext';
+import { useToast } from '../../context/useToast';
 import { createDeadline, updateDeadline, deleteDeadline } from '../../services/deadlineService';
 
 const DeadlineSection = () => {
-  const { user } = useAuth();
-  const { data: deadlines, loading } = useDeadlines(user?.uid);
+  const userId = useAuth().user?.uid;
+  const { data: deadlines, loading } = useDeadlines(userId);
   const { addToast } = useToast();
   
   // Form State
@@ -22,10 +22,10 @@ const DeadlineSection = () => {
    */
   const handleAdd = useCallback(async (e) => {
     e.preventDefault();
-    if (!newTitle.trim() || !newDate) return;
+    if (!userId || !newTitle.trim() || !newDate) return;
     setAdding(true);
     try {
-      await createDeadline(user.uid, newTitle, newDate);
+      await createDeadline(userId, newTitle, newDate);
       setNewTitle('');
       addToast('Deadline added successfully!');
     } catch (err) {
@@ -34,7 +34,7 @@ const DeadlineSection = () => {
     } finally {
       setAdding(false);
     }
-  }, [user?.uid, newTitle, newDate, addToast]);
+  }, [userId, newTitle, newDate, addToast]);
 
   /**
    * toggleComplete and removeDeadline are memoized to maintain stable references,

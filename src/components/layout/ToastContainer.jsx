@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { X, CheckCircle2, AlertCircle } from 'lucide-react';
-import { useToast } from '../../context/ToastContext';
+import { useToast } from '../../context/useToast';
 
 const Toast = ({ toast }) => {
   const { removeToast } = useToast();

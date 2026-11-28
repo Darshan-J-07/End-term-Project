@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Mail, Calendar, Globe, Edit2, Check, X, BookOpen, Activity, BarChart2 } from 'lucide-react';
-import { useAuth } from '../context/AuthContext';
+import { useAuth } from '../context/useAuth';
 import { subscribeToEntries } from '../services/journalService';
 import { updateProfile } from 'firebase/auth';
 import { auth } from '../services/firebase';
